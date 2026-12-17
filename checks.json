@@ -1,0 +1,118 @@
+{
+  "version": "2026.12.14",
+  "sha256": {
+    "bench.py": "b9fa8c4a83f0aaaba4df6735107c310a4ceb7752dd059fd5d6bfbbc2b9b5ed34",
+    "index.mjs": "57b7afe2ac6ff12636087c831cc191cfb98147af67b86351011a2d3bcfd1d0b8",
+    "openclaw.plugin.json": "59d649daf856c5d052076df90381fbad0c2337c2ceffb0c4367ae3981a0e7dd1",
+    "package.json": "a3d83766e6c39870990d9d9eca31076480fab17105949ab266657f4165a8d231",
+    "shift.lobster": "97cc5daac4ea9bfe6a28f9073d1d6dc5fd848781feca4d0b95687a749c0c2ba0",
+    "test_bench.py": "43edee754761b0ee5813a05be46d4d4547a88ea72d5b266708e3d82bc20c6128"
+  },
+  "steps": [
+    {
+      "command": "openclaw repairbench compare restarta A1000",
+      "code": 0,
+      "output": "Repair Bench   /   Fictional costume clinic\nCase restarta   |   cf7024a6d3a3   |   needs_approval\nClosed A1000   |   D1100 closed\nChecked 5/6 repairs   |   3/3 rush jobs\nT1  Cape     A1000  ->  B1000\nT2  Skirt    B1000  ->  C1000\nT3  Satchel  C1000  ->  WAIT\nCard   B1000,C1000,WAIT,A1030,B1030,C1030\nStandby can save one repair. Awaiting a decision.\n"
+    },
+    {
+      "command": "openclaw repairbench resume restarta cf7024a6d3a3",
+      "code": 1,
+      "output": "Stopped: Approval required or already consumed."
+    },
+    {
+      "command": "openclaw repairbench approve restarta cf7024a6d3a3 --pause",
+      "code": -9,
+      "output": "OpenClaw saved approval for restarta / cf7024a6d3a3.\nTest interrupted the isolated process group with SIGKILL before resume."
+    },
+    {
+      "command": "openclaw repairbench resume restarta cf7024a6d3a3",
+      "code": 0,
+      "output": "Repair Bench   /   Fictional costume clinic\nCase restarta   |   cf7024a6d3a3   |   released\nClosed A1000   |   D1100 approved\nChecked 6/6 repairs   |   3/3 rush jobs\nT1  Cape     A1000  ->  B1000\nT2  Skirt    B1000  ->  C1000\nT3  Satchel  C1000  ->  D1100\nCard   B1000,C1000,D1100,A1030,B1030,C1030\n"
+    },
+    {
+      "command": "openclaw repairbench approve restarta cf7024a6d3a3",
+      "code": 1,
+      "output": "Stopped: No pending decision. No change."
+    },
+    {
+      "command": "openclaw repairbench resume restarta cf7024a6d3a3",
+      "code": 1,
+      "output": "Stopped: Approval required or already consumed."
+    },
+    {
+      "command": "openclaw repairbench compare stalea A1000",
+      "code": 0,
+      "output": "Repair Bench   /   Fictional costume clinic\nCase stalea   |   b712bf7b9ce5   |   needs_approval\nClosed A1000   |   D1100 closed\nChecked 5/6 repairs   |   3/3 rush jobs\nT1  Cape     A1000  ->  B1000\nT2  Skirt    B1000  ->  C1000\nT3  Satchel  C1000  ->  WAIT\nCard   B1000,C1000,WAIT,A1030,B1030,C1030\nStandby can save one repair. Awaiting a decision.\n"
+    },
+    {
+      "command": "openclaw repairbench approve stalea b712bf7b9ce5 --pause",
+      "code": -9,
+      "output": "OpenClaw saved approval for stalea / b712bf7b9ce5.\nTest interrupted the isolated process group with SIGKILL before resume."
+    },
+    {
+      "command": "openclaw repairbench revise stalea A1000 B1000",
+      "code": 0,
+      "output": "Repair Bench   /   Fictional costume clinic\nCase stalea   |   edfa39db967d   |   needs_approval\nClosed A1000, B1000   |   D1100 closed\nChecked 4/6 repairs   |   2/3 rush jobs\nT1  Cape     A1000  ->  WAIT\nT2  Skirt    B1000  ->  C1000\nT3  Satchel  C1000  ->  WAIT\nCard   WAIT,C1000,WAIT,A1030,B1030,C1030\nStandby can save one repair. Awaiting a decision.\n"
+    },
+    {
+      "command": "openclaw repairbench resume stalea b712bf7b9ce5",
+      "code": 1,
+      "output": "Stopped: Stale or unknown revision. No change."
+    },
+    {
+      "command": "openclaw repairbench approve stalea b712bf7b9ce5",
+      "code": 1,
+      "output": "Stopped: Stale or unknown revision. No change."
+    },
+    {
+      "command": "openclaw repairbench resume stalea edfa39db967d",
+      "code": 1,
+      "output": "Stopped: Approval required or already consumed."
+    },
+    {
+      "command": "openclaw repairbench approve stalea edfa39db967d",
+      "code": 0,
+      "output": "OpenClaw saved approval for stalea / edfa39db967d.\nRepair Bench   /   Fictional costume clinic\nCase stalea   |   edfa39db967d   |   released\nClosed A1000, B1000   |   D1100 approved\nChecked 5/6 repairs   |   2/3 rush jobs\nT1  Cape     A1000  ->  WAIT\nT2  Skirt    B1000  ->  C1000\nT3  Satchel  C1000  ->  D1100\nCard   WAIT,C1000,D1100,A1030,B1030,C1030\n"
+    },
+    {
+      "command": "openclaw repairbench compare declinea A1000",
+      "code": 0,
+      "output": "Repair Bench   /   Fictional costume clinic\nCase declinea   |   e29d57de2e7f   |   needs_approval\nClosed A1000   |   D1100 closed\nChecked 5/6 repairs   |   3/3 rush jobs\nT1  Cape     A1000  ->  B1000\nT2  Skirt    B1000  ->  C1000\nT3  Satchel  C1000  ->  WAIT\nCard   B1000,C1000,WAIT,A1030,B1030,C1030\nStandby can save one repair. Awaiting a decision.\n"
+    },
+    {
+      "command": "openclaw repairbench decline declinea e29d57de2e7f",
+      "code": 0,
+      "output": "Repair Bench   /   Fictional costume clinic\nCase declinea   |   e29d57de2e7f   |   cancelled\nClosed A1000   |   D1100 closed\nChecked 5/6 repairs   |   3/3 rush jobs\nT1  Cape     A1000  ->  B1000\nT2  Skirt    B1000  ->  C1000\nT3  Satchel  C1000  ->  WAIT\nCard   B1000,C1000,WAIT,A1030,B1030,C1030\n"
+    },
+    {
+      "command": "openclaw repairbench resume declinea e29d57de2e7f",
+      "code": 1,
+      "output": "Stopped: Approval required or already consumed."
+    },
+    {
+      "command": "openclaw repairbench revise declinea A1000",
+      "code": 0,
+      "output": "Repair Bench   /   Fictional costume clinic\nCase declinea   |   8af4b17bdf96   |   needs_approval\nClosed A1000   |   D1100 closed\nChecked 5/6 repairs   |   3/3 rush jobs\nT1  Cape     A1000  ->  B1000\nT2  Skirt    B1000  ->  C1000\nT3  Satchel  C1000  ->  WAIT\nCard   B1000,C1000,WAIT,A1030,B1030,C1030\nStandby can save one repair. Awaiting a decision.\n"
+    },
+    {
+      "command": "openclaw repairbench approve declinea e29d57de2e7f",
+      "code": 1,
+      "output": "Stopped: Stale or unknown revision. No change."
+    },
+    {
+      "command": "openclaw repairbench approve declinea 8af4b17bdf96",
+      "code": 0,
+      "output": "OpenClaw saved approval for declinea / 8af4b17bdf96.\nRepair Bench   /   Fictional costume clinic\nCase declinea   |   8af4b17bdf96   |   released\nClosed A1000   |   D1100 approved\nChecked 6/6 repairs   |   3/3 rush jobs\nT1  Cape     A1000  ->  B1000\nT2  Skirt    B1000  ->  C1000\nT3  Satchel  C1000  ->  D1100\nCard   B1000,C1000,D1100,A1030,B1030,C1030\n"
+    },
+    {
+      "command": "openclaw repairbench compare zeroa A1030",
+      "code": 0,
+      "output": "Repair Bench   /   Fictional costume clinic\nCase zeroa   |   7e0fe77ea683   |   no benefit\nClosed A1030   |   D1100 closed\nChecked 5/6 repairs   |   3/3 rush jobs\nT4  Coat     A1030  ->  B1030\nT5  Apron    B1030  ->  WAIT\nCard   A1000,B1000,C1000,B1030,WAIT,C1030\n"
+    },
+    {
+      "command": "openclaw repairbench compare bada D1100",
+      "code": 1,
+      "output": "Stopped: Unknown shift."
+    }
+  ]
+}

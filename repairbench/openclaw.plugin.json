@@ -1,0 +1,1 @@
+{"id":"repairbench","name":"Repair Bench","description":"Route a six-ticket costume clinic through a standby decision.","cliCommands":[{"name":"repairbench","description":"Compare costume clinic plans and release standby after review","hasSubcommands":true}],"configSchema":{"type":"object","properties":{},"additionalProperties":false}}

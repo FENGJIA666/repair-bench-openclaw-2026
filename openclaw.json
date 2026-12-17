@@ -1,0 +1,1 @@
+{"plugins":{"enabled":true,"allow":["repairbench"],"load":{"paths":["./repairbench"]},"entries":{"repairbench":{"enabled":true}}},"agents":{"defaults":{"skipBootstrap":true}}}

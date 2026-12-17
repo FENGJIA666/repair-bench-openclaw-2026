@@ -1,0 +1,21 @@
+#!/bin/sh
+# Run from the demo root via: sh clinic compare matinee A1000
+set -eu
+umask 077
+case "${1-}" in
+  compare|revise|approve|decline|resume|status) ;;
+  *) echo "Usage: sh clinic compare matinee A1000" >&2; exit 2 ;;
+esac
+root="$(pwd -P)"
+node="$(command -v node)"
+python="$(command -v python3)"
+[ -f "$root/node_modules/openclaw/openclaw.mjs" ] || { echo 'Install local dependencies first.' >&2; exit 2; }
+[ -f "$root/openclaw.json" ] || exit 2
+[ ! -L session ] || exit 2
+mkdir -p session/tmp
+exec /usr/bin/env -i HOME="$root/session" USER=demo LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 \
+  PATH="${node%/*}:${python%/*}:/bin:/usr/bin" TMPDIR="./session/tmp" \
+  REPAIR_PYTHON="$python" OPENCLAW_STATE_DIR="$root/session/state" \
+  OPENCLAW_CONFIG_PATH="$root/openclaw.json" OPENCLAW_DISABLE_BONJOUR=1 OPENCLAW_NO_RESPAWN=1 \
+  NODE_DISABLE_COMPILE_CACHE=1 OPENCLAW_NO_BANNER=1 OPENCLAW_HIDE_BANNER=1 OPENCLAW_NO_COLOR=1 NO_COLOR=1 \
+  "$node" "$root/node_modules/openclaw/openclaw.mjs" repairbench "$@"
